@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, my Radha💖 - A random thing in Code</title>
+
+<!-- TailwindCSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- React & ReactDOM -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+<body class="bg-gradient-to-b from-pink-50 to-white text-gray-800">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+const { useState } = React;
+
+/* --- Inline Icons --- */
+const Icons = {
+  Heart: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 inline-block" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  ),
+  Sparkles: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 inline-block" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M9.049 2.927C9.267 2.367 10.733 2.367 10.951 2.927l.518 1.852a1 1 0 0 0 .95.69h1.944c.534 0 .759.688.326 1.017l-1.573 1.153a1 1 0 0 0-.364 1.118l.518 1.852c.218.56-.447 1.02-.91.69l-1.573-1.153a1 1 0 0 0-1.176 0l-1.573 1.153c-.463.33-1.128-.13-.91-.69l.518-1.852a1 1 0 0 0-.364-1.118L5.261 6.486c-.433-.33-.208-1.017.326-1.017h1.944a1 1 0 0 0 .95-.69l.518-1.852z"/>
+    </svg>
+  ),
+  Gift: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 inline-block" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20 12v10H4V12h16zm0-2H4V7H2v3H0v2h2v7h20v-7h2v-2h-2V7h-2v3zM6 7a2 2 0 1 1 4 0H6zm8 0a2 2 0 1 1 4 0h-4z"/>
+    </svg>
+  ),
+  MessageCircle: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 inline-block" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.7-12.3 8.38 8.38 0 0 1 3.8-.9h.9v5H21v4.4z"/>
+    </svg>
+  ),
+  Shuffle: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 inline-block" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M16 3h5v5h-2V6.41l-5.29 5.3-1.42-1.42L17.59 5H16V3zm-8.71 6.71l1.42 1.42L5.41 14H7v2H2v-5h2v1.59l5.29-5.3z"/>
+    </svg>
+  )
+};
+
+/* --- Romantic Gesture Generator --- */
+function RomanticGestureGenerator() {
+  const gestureCategories = [
+    {
+      id: "surprises",
+      name: "Sweet Surprises",
+      color: "bg-gradient-to-r from-pink-400 via-pink-300 to-pink-500",
+      icon: <Icons.Sparkles />,
+      gestures: [
+        "I'm leaving little love notes in places you'll discover throughout your day, just because you deserve to smile",
+        "I created a playlist of songs that make me think of you - every single one tells our story",
+        "Your favorite coffee is waiting for you, delivered with all my love and a secret message",
+        "I wrote you a letter listing every reason my heart chose you - spoiler: the list is endless",
+        "I'm creating a photo album of moments when you didn't know I was looking, and you were absolutely radiant",
+        "I filled a jar with tiny notes about why you're amazing - read one whenever you need a reminder",
+        "I'm planning something special just because your happiness is my favorite thing in the world",
+        "Every morning I think of a new reason why you're perfect for me - today's reason will surprise you"
+      ]
+    },
+    {
+      id: "gifts",
+      name: "Just Because",
+      color: "bg-gradient-to-r from-purple-400 via-pink-400 to-red-400",
+      icon: <Icons.Gift />,
+      gestures: [
+        "I'm getting us a star map of the exact moment I knew I was falling for you",
+        "That little plant on your windowsill? I named it after the first thing I loved about you",
+        "I'm commissioning an artist to draw you the way I see you - absolutely beautiful",
+        "Your favorite book is getting a custom cover with a message only you'll understand",
+        "I'm creating a memory box filled with every ticket, photo, and little thing that reminds me of us",
+        "I'm making you a puzzle, but the picture is our future together as I imagine it",
+        "Your favorite charity is getting a donation in your name, because your heart inspires mine",
+        "Sometimes I look at you and can't understand, how someone before me didn't see what I see.Sometimes I look at you and can't understand, how someone before me didn't see the universe hidden inside you💗 "
+      ]
+    },
+    {
+      id: "messages",
+      name: "Love Letters",
+      color: "bg-gradient-to-r from-yellow-300 via-yellow-200 to-yellow-400",
+      icon: <Icons.MessageCircle />,
+      gestures: [
+        "I wrote you a poem about the way you laugh - it's terrible poetry but the feelings are real",
+        "Your morning text today comes with the exact reason I'm grateful you exist",
+        "I recorded myself reading your favorite story, so you can hear my voice whenever you want",
+        "There's a letter waiting for you to open on days when the world feels heavy - I wrote it with so much love",
+        "Every photo I see reminds me of you somehow - today I'm sending proof",
+        "I'm writing to future you about how much present me adores everything you are",
+        "I made a list of adventures I want to share with you - some are silly, all are with you",
+        "This thank you note is for being exactly who you are - no changes needed, ever"
+      ]
+    },
+    {
+      id: "moments",
+      name: "Special Moments",
+      color: "bg-pink-200",
+      icon: <Icons.Heart />,
+      gestures: [
+        "Tonight, I'm creating our own little world with fairy lights, soft music, and just us",
+        "I set up your favorite movies, all your snacks, and dimmed the lights - this evening is all yours",
+        "The bath is ready with candles and that book you've been wanting to finish - pure relaxation awaits",
+        "I'm cooking your favorite meal, and yes, I practiced so it won't be a disaster this time",
+        "Your favorite playlist is ready, the space is cozy, and I just want to hold you close",
+        "I planned the perfect lazy morning - coffee in bed, no alarms, just you and me",
+        "Tonight's plan: blankets, your favorite tea, and listening to you talk about your dreams",
+        "I'm setting up a little sanctuary where you can just be you, beautifully and completely"
+      ]
+    }
+  ];
+
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [currentGesture, setCurrentGesture] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const generateGesture = (categoryId) => {
+    setIsGenerating(true);
+    setTimeout(() => {
+      let gestures = [];
+      if(categoryId){
+        const cat = gestureCategories.find(c => c.id === categoryId);
+        gestures = cat ? cat.gestures : [];
+      } else {
+        gestures = gestureCategories.flatMap(c => c.gestures);
+      }
+      const randomGesture = gestures[Math.floor(Math.random()*gestures.length)];
+      setCurrentGesture(randomGesture);
+      setSelectedCategory(categoryId || null);
+      setIsGenerating(false);
+
+      // Scroll to generated message
+      setTimeout(() => {
+        const el = document.getElementById("generated-gesture");
+        if(el){
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+
+    }, 800);
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Category Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {gestureCategories.map(cat => (
+          <div key={cat.id}
+            className={`cursor-pointer transition-transform duration-300 border-2 rounded-lg p-4 text-center ${cat.color} ${selectedCategory===cat.id?"scale-105 border-white shadow-lg":"border-gray-300"}`}
+            onClick={()=>generateGesture(cat.id)}
+          >
+            <div className="mx-auto mb-2">{cat.icon}</div>
+            <h3 className="font-medium text-white text-sm sm:text-base">{cat.name}</h3>
+          </div>
+        ))}
+      </div>
+
+      {/* Surprise Me Button */}
+      <div className="text-center">
+        <button className="px-6 py-3 bg-pink-500 text-white rounded-lg shadow hover:bg-pink-600 disabled:opacity-60"
+          onClick={()=>generateGesture()} disabled={isGenerating}
+        >
+          {isGenerating ? "Generating..." : <><Icons.Shuffle className="inline w-5 h-5 mr-2"/> Surprise Me!</>}
+        </button>
+      </div>
+
+      {/* Generated Gesture */}
+      {currentGesture && (
+        <div id="generated-gesture" className="border-2 border-pink-300 rounded-lg shadow p-4 bg-gradient-to-r from-pink-50 to-pink-100 mt-6">
+          <div className="flex items-center gap-2 mb-2">
+            <Icons.Heart />
+            <h3 className="text-pink-600 font-semibold text-sm sm:text-base">Something Special for You</h3>
+          </div>
+          <p className="text-gray-800 mb-4 text-sm sm:text-base">{currentGesture}</p>
+          <div className="flex flex-wrap gap-2">
+            <button className="px-3 py-1 bg-pink-200 rounded hover:bg-pink-300 text-xs sm:text-sm" onClick={()=>generateGesture(selectedCategory)}>Generate Another</button>
+            <button className="px-3 py-1 bg-white border rounded hover:bg-gray-100 text-xs sm:text-sm" onClick={()=>{navigator.clipboard.writeText(currentGesture)}}>Copy Idea</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* --- App --- */
+function App() {
+  return (
+    <div className="min-h-screen">
+      <section className="relative overflow-hidden py-20 text-center text-white bg-gradient-to-r from-pink-400 to-pink-600">
+        <div className="max-w-4xl mx-auto space-y-6 px-4">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Icons.Heart className="w-8 h-8 text-white"/>
+            <Icons.Sparkles className="w-6 h-6 text-white"/>
+            <Icons.Heart className="w-8 h-8 text-white"/>
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+            For
+            <span className="block text-yellow-300">My Radha💖</span>
+          </h1>
+          <p className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed text-white/90">
+           Every heartbeat, every thought, every dream… it all belongs to you, the one who makes everything shine
+          </p>
+          <div className="pt-4">
+            <button className="px-6 py-3 bg-yellow-300 text-pink-600 rounded-lg font-semibold hover:bg-yellow-400 text-sm sm:text-base"
+              onClick={()=>document.getElementById('generator').scrollIntoView({behavior:'smooth'})}
+            >
+              <Icons.Heart className="inline w-5 h-5 mr-2"/> See What I Have For You
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="generator" className="py-16 container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12 px-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">What Does Your Heart Want Today?</h2>
+            <p className="text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto">
+              Every option here was chosen with you in mind. Click any category, or let me surprise you with something special
+            </p>
+          </div>
+          <RomanticGestureGenerator />
+        </div>
+      </section>
+
+      <footer className="bg-pink-50 py-8 mt-16 text-center">
+        <div className="flex items-center justify-center gap-2 mb-2 flex-wrap">
+          <Icons.Heart className="w-5 h-5 text-pink-600"/>
+          <span className="text-sm sm:text-base text-gray-600">Made by Soham with love to help you express yours</span>
+          <Icons.Heart className="w-5 h-5 text-pink-600"/>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>
